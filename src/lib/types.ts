@@ -49,7 +49,7 @@ export interface ResumeData {
   resumePdfUrl?: string;
   contact: {
     email: string;
-    tel: string;
+    tel?: string;
     social: SocialLink[];
   };
   education: EducationEntry[];

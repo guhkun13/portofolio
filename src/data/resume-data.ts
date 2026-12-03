@@ -3,7 +3,7 @@ import type { ResumeData } from "@/lib/types";
 export const RESUME_DATA: ResumeData = {
   name: "Teguh Atma Wijaya",
   initials: "TA",
-  location: "Indonesia (UTC+7), open to remote",
+  location: "Lombok, Indonesia (UTC+8), remote — overlaps APAC & Australia hours",
   about: "Backend Engineer (Go)",
   summary:
     "Backend engineer with 7+ years of experience, the last 4 years in Go. I have worked remotely for 4+ years. I build microservices with gRPC, Kafka, PostgreSQL and Redis, and I care about correct, safe and well-monitored systems. Now at a payment gateway, where I build bank integrations, fix bugs that affect money, and handle releases. I enjoy hands-on coding, code reviews, and helping teammates.",
@@ -12,7 +12,6 @@ export const RESUME_DATA: ResumeData = {
   resumePdfUrl: "/resume.pdf",
   contact: {
     email: "guhkun13@gmail.com",
-    tel: "+62 813 8866 9930",
     social: [
       {
         name: "GitHub",
@@ -43,7 +42,7 @@ export const RESUME_DATA: ResumeData = {
       description: "Payment gateway · Remote",
       highlights: [
         "Built bank payment integrations in Go across 15+ gRPC microservices: virtual accounts for two banks, a connection to a bank clearing system, real-time bank transfers (BI-FAST), and safety checks before moving a merchant's QR payments to a new bank.",
-        "Fixed a bug that could pay the same refund twice, with a code fix, a PostgreSQL index and a data cleanup. Built a scanner that finds stuck refunds so they can be retried, with a switch to turn it off quickly.",
+        "Fixed a bug that could pay the same refund twice (an idempotency issue), with a code fix, a PostgreSQL unique index and a data cleanup. Built a scanner that finds stuck refunds so they can be retried, with a switch to turn it off quickly.",
         "Found and fixed security bugs where one merchant could reach another merchant's data (BOLA/IDOR), plus an SQL injection and an open redirect. Closed 79 security tickets by upgrading dependencies in 11 PRs.",
         "Moved payouts from an old provider to a new one, with a new Kafka consumer. Added daily limits per payment method for merchants. Built a gRPC client, cached in Redis, for reading merchant data.",
         "Added Prometheus metrics, Grafana alerts and Jaeger tracing to payment flows, so the team sees failures before merchants report them.",
