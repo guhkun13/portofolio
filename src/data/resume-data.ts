@@ -83,7 +83,7 @@ export const RESUME_DATA: ResumeData = {
       end: "Aug 2023",
       description: "Social-commerce platform · Remote",
       highlights: [
-        "Built features in Go services, including product ratings and reviews with photos, using clean architecture and DDD. Worked with product managers from planning to release.",
+        "Built features in Go services, including product ratings, reviews with photos, and blocking of inappropriate review photos, using clean architecture and DDD. Fixed bugs and worked with product managers from planning to release.",
         "Built internal admin tools with Appsmith (low-code), so they could be made without writing a full app from scratch.",
       ],
     },
