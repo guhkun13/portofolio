@@ -42,8 +42,8 @@ export const RESUME_DATA: ResumeData = {
       description: "Payment gateway · Remote",
       highlights: [
         "Built virtual account payments for a new bank end to end in Go, so merchants can accept payments through that bank. Improved and fixed the connection to a bank clearing system. My changes touched 15+ services.",
-        "Stopped a bug where two refund requests sent in the same second could both succeed, so the total refunded could go over the amount paid. Fixed the code, added a PostgreSQL unique index so the database itself blocks a second active refund, and cleaned up the bad data. Built a scanner that finds stuck refunds so they can be retried, with a switch to turn it off quickly.",
-        "Protected merchant data: found and fixed bugs where one merchant could reach another merchant's data (BOLA/IDOR), plus an SQL injection and an open redirect. Closed 79 dependency security alerts in 11 PRs, bringing open alerts to zero.",
+        "Fixed a race condition in refund processing with a code fix, a PostgreSQL unique index, and a data cleanup.",
+        "Fixed access-control and input-validation security bugs found through code reviews and security scans. Upgraded vulnerable versions of gRPC, OpenTelemetry and a compression library across 11 services.",
         "Moved merchants' virtual account payments to a new provider, switching one merchant at a time with a feature flag, and built a Kafka consumer for the new provider's payment callbacks. Added daily limits per payment method (by amount or number of transactions), so a merchant over the limit is blocked only for that payment method.",
         "Added Prometheus metrics, an error-rate alert and Jaeger tracing to several payment flows, to help the team spot failures earlier.",
         "Wrote Go unit tests for my changes, wrote design docs for new bank products, reviewed teammates' pull requests, and handled monthly and hotfix releases across 6+ services on Kubernetes.",
@@ -59,7 +59,6 @@ export const RESUME_DATA: ResumeData = {
       highlights: [
         "Led the backend side of a document processing system, working with a remote AI team in France, India and Pakistan that built the models. Replaced slow synchronous HTTP calls to their services with a queue to stop timeout errors. In end-to-end tests the OCR approach took about 3 minutes per document, too slow for the project timeline, so I pushed for a faster option. The AI team moved to a Vision-Language Model and I integrated it, bringing processing down to about 3 seconds.",
         "Designed and supervised 8+ services for an on-premises document processing system with strict client security rules (API gateway, batch processors, compression engine, legacy integration). Presented architecture walkthroughs and demos to the client.",
-        "Led the backend for a real-time railway crossing alert system for a railway operator, connecting IoT edge devices to backend services through APIs and a message queue.",
         "Wrote Go coding standards for the backend team and used them in code reviews.",
         "Ran training sessions for 5+ engineers on Docker, GitLab CI/CD, DDD and SOLID, and showed teams how to deploy their own apps.",
       ],
@@ -72,8 +71,8 @@ export const RESUME_DATA: ResumeData = {
       end: "Dec 2024",
       description: "Jakarta, Indonesia",
       highlights: [
-        "Split a large file-compression app (Laravel/Python) into small stateless workers on NSQ, which removed deadlocks.",
-        "Replaced manual deployments with Docker images, cutting setup time from 4 hours to 20 minutes. Built a Samba integration so Windows users could process files on Linux servers.",
+        "Worked on the company's core product, an automatic file compression engine (PDF and other formats), which became the entry point to a railway operator client. Rewrote the service layer around the Python compression core in Go, and moved processing from synchronous calls to asynchronous workers on NSQ.",
+        "Packaged the services as Docker images, replacing manual deployments and cutting setup time from 4 hours to 20 minutes. Built a Samba integration so Windows users could process files on Linux servers.",
       ],
     },
     {
