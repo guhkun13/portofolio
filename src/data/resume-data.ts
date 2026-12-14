@@ -6,7 +6,7 @@ export const RESUME_DATA: ResumeData = {
   location: "Lombok, Indonesia (UTC+8), remote — overlaps APAC & Australia hours",
   about: "Backend Engineer (Go)",
   summary:
-    "Backend engineer with 7+ years of experience, the last 4 years in Go. I have worked remotely for 4+ years. I build microservices with gRPC, Kafka, PostgreSQL and Redis, and I care about correct, safe and well-monitored systems. Now at a payment gateway, where I build bank integrations, fix bugs that affect money, and handle releases. I enjoy hands-on coding, code reviews, and helping teammates.",
+    "Backend engineer with 7+ years of experience, the last 4 years in Go. I have worked remotely for 4+ years. I build microservices with gRPC, Kafka, PostgreSQL and Redis, and I care about correct, safe and well-monitored systems. Now at a payment gateway, where I build bank integrations, fix bugs that affect money, and handle releases. I like work that protects money and customers: correct payments, safe data, and alerts before customers notice. I enjoy hands-on coding, code reviews, and helping teammates.",
   siteUrl: "https://guhkun.netlify.app",
   personalWebsiteUrl: "https://guhkun.netlify.app",
   resumePdfUrl: "/resume.pdf",
@@ -41,10 +41,10 @@ export const RESUME_DATA: ResumeData = {
       end: null,
       description: "Payment gateway · Remote",
       highlights: [
-        "Built bank payment integrations in Go across 15+ gRPC microservices: virtual accounts for two banks, a connection to a bank clearing system, real-time bank transfers (BI-FAST), and safety checks before moving a merchant's QR payments to a new bank.",
-        "Fixed a bug that could pay the same refund twice (an idempotency issue), with a code fix, a PostgreSQL unique index and a data cleanup. Built a scanner that finds stuck refunds so they can be retried, with a switch to turn it off quickly.",
-        "Found and fixed security bugs where one merchant could reach another merchant's data (BOLA/IDOR), plus an SQL injection and an open redirect. Closed 79 security tickets by upgrading dependencies in 11 PRs.",
-        "Moved payouts from an old provider to a new one, with a new Kafka consumer. Added daily limits per payment method for merchants. Built a gRPC client, cached in Redis, for reading merchant data.",
+        "Built virtual account payments for a new bank end to end in Go, so merchants can accept payments through that bank. Improved and fixed the connection to a bank clearing system. My work spans 15+ gRPC microservices.",
+        "Stopped a bug where two refund requests sent in the same second could both succeed, so the total refunded could go over the amount paid. Fixed the code, added a PostgreSQL unique index so the database itself blocks a second active refund, and cleaned up the bad data. Built a scanner that finds stuck refunds so they can be retried, with a switch to turn it off quickly.",
+        "Protected merchant data: found and fixed bugs where one merchant could reach another merchant's data (BOLA/IDOR), plus an SQL injection and an open redirect. Closed 79 dependency security alerts in 11 PRs, bringing open alerts to zero.",
+        "Moved merchants' virtual account payments to a new provider, switching one merchant at a time with a feature flag, and built a Kafka consumer for the new provider's payment callbacks. Added daily limits per payment method (by amount or number of transactions), so a merchant over the limit is blocked only for that payment method.",
         "Added Prometheus metrics, Grafana alerts and Jaeger tracing to payment flows, so the team sees failures before merchants report them.",
         "Wrote Go unit tests for my changes, wrote design docs for new bank products, reviewed teammates' pull requests, and handled monthly and hotfix releases across 6+ services on Kubernetes.",
       ],
@@ -57,7 +57,7 @@ export const RESUME_DATA: ResumeData = {
       end: "Aug 2025",
       description: "Jakarta, Indonesia",
       highlights: [
-        "Worked with a remote AI team in France, India and Pakistan. Replaced slow synchronous HTTP calls with a queue to stop timeout errors, and moved from OCR to Vision-Language Models, cutting processing time from 3 minutes to 3 seconds.",
+        "Led the backend side of a document processing system, working with a remote AI team in France, India and Pakistan that built the models. Replaced slow synchronous HTTP calls to their services with a queue to stop timeout errors. In end-to-end tests the OCR approach took about 3 minutes per document, too slow for the project timeline, so I pushed for a faster option. The AI team moved to a Vision-Language Model and I integrated it, bringing processing down to about 3 seconds.",
         "Designed 8+ services for an on-premises document processing system with strict client security rules (API gateway, batch processors, compression engine, legacy integration). Architecture walkthroughs and demos for the client helped win a multi-year contract.",
         "Wrote the company's Go coding standards and used them in code reviews, so everyone wrote and reviewed code the same way.",
         "Trained 5+ engineers in Docker, GitLab CI/CD, DDD and SOLID, and helped teams deploy on their own.",
